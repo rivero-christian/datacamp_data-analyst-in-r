@@ -10,24 +10,60 @@ logical_vector
 # Vector indexing in R starts at 1, not 0
 countries_vector[1]
 
-# 2. Calculate the average using mean()
+# 2. Element-wise addition and multiplication of two vectors
+a <- c(1, 2, 3)
+b <- c(4, 5, 6)
+
+sum_vector <- a + b
+product_vector <- a * b
+
+sum_vector
+product_vector
+
+# Calculate the sum of the elements of each resulting vector
+sum(sum_vector)
+sum(product_vector)
+
+# 3. Scalar-vector arithmetic (using R's Recycling Rule)
+v1 <- c(1, 2, 3)
+k <- 9 # it converts automatically to: (9, 9, 9)
+
+result_1 <- k + v1
+result_2 <- k * v1
+
+result_1
+result_2
+
+# 4. Calculate the arithmetic mean using mean()
 test_scores <- c(16, 15, 18, 20)
 mean(test_scores)
 
-# 3. Assign names to vector elements using names()
+# 5. Assign names to vector elements using names()
 daily_sales <- c(100, 85, 300, 75, 500)
 names(daily_sales) <- c("Monday", "Tuesday", "Wednesday", "Thursday", "Friday")
 
 daily_sales
 
-# Access vector elements by name instead of position
+# Access a vector element by index
+daily_sales[4]
+# Access the same element by name instead of index
 daily_sales["Thursday"]
 
-# 4. Analyze sales and purchases, calculate balances and filter stores
-cities <- c("Trujillo", "Lima", "Cusco", "Arequipa")
+# Access consecutive vector elements by index
+daily_sales[2:4]
+# Access the same elements by name instead of index
+daily_sales[c("Tuesday", "Wednesday", "Thursday")]
 
+# Access non-consecutive vector elements by index
+daily_sales[c(1, 3, 5)]
+# Access the same elements by name instead of index
+daily_sales[c("Monday", "Wednesday", "Friday")]
+
+# 6. Analyze sales and purchases, calculate balances, and filter stores
 sales_vector <- c(1500, 3500, 700, 1200)
 purchases_vector <- c(300, 400, 500, 150)
+
+cities <- c("Trujillo", "Lima", "Cusco", "Arequipa")
 
 names(sales_vector) <- cities
 names(purchases_vector) <- cities
